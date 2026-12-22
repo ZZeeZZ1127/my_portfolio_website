@@ -9,7 +9,7 @@ export const portfolioData: PortfolioData = {
     "I'm a Computer Science student at the University of Washington, passionate about AI/ML, systems, and full-stack development. I enjoy building scalable systems, working with LLMs and vision models, and shipping real products that solve real problems.",
   ],
   aboutParagraphs: [
-    "I'm a Computer Science student at the University of Washington, expected to graduate in June 2028. My passion lies in building innovative software solutions across the stack — from LLM-powered applications and computer vision pipelines to distributed data systems.",
+    "I'm a Computer Science student at the University of Washington, expected to graduate in June 2029. My passion lies in building innovative software solutions across the stack — from LLM-powered applications and computer vision pipelines to distributed data systems.",
     "My experience spans AI engineering, full-stack development, and robotics. I've worked with Google Cloud Platform and AWS to deploy ML models at scale, built real-time vision systems with ROS and OpenCV, and developed production applications using Next.js, FastAPI, and Supabase.",
     "Beyond coding, I'm actively involved in research and collaborative projects. I'm always eager to explore new technologies and tackle complex problems with smart, motivated teams.",
   ],
@@ -146,7 +146,7 @@ export const portfolioData: PortfolioData = {
   education: {
     school: "University of Washington",
     degree: "Bachelor of Science in Computer Science",
-    graduation: "June 2028",
+    graduation: "June 2029",
     location: "Seattle, WA",
     courses: [
       "Linear Algebra",
