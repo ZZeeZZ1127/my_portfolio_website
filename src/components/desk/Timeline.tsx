@@ -8,7 +8,7 @@ const STOPS = [
   { when: "Mar – Jun 2026", role: "Software Engineer Intern", org: "SkyDrop", where: "Seattle, WA", href: "#seattle" },
   { when: "Oct 2025 – Jun 2026", role: "AI + Backend Engineer Intern", org: "VerifAI", where: "Seattle, WA", href: "#verifai" },
   { when: "Dec 2024 – Aug 2025", role: "Academic Operations Assistant", org: "Think Academy", where: "Bellevue, WA", href: "#think-academy" },
-  { when: "2024 – 2025", role: "Programmer and Scouting App Developer", org: "FRC Team 948 (NRG)", where: "Bellevue, WA", href: "#robotics" },
+  { when: "2023 – 2025", role: "Programmer and Scouting App Developer", org: "FRC Team 948 (NRG)", where: "Bellevue, WA", href: "#robotics" },
   { when: "Jul – Aug 2024", role: "SGAI Member", org: "MIT Beaver Works Summer Institute", where: "Cambridge, MA", href: "#cambridge" },
 ];
 

@@ -99,7 +99,7 @@ export default function ExperiencePage() {
             <Robot />
             <h2>FIRST Robotics Competition</h2>
             <p className={styles.meta}>
-              Programmer and Scouting App Developer, Team 948 (NRG) · Bellevue, WA · 2024 – 2025
+              Programmer and Scouting App Developer, Team 948 (NRG) · Bellevue, WA · 2023 – 2025
             </p>
             <p>
               I helped write the first version of the arm code for our 2024 robot in Java, using profiled PID and
