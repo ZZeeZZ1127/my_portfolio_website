@@ -34,7 +34,7 @@ const JOBS: { role: string; where: string; when: string; what?: string; href?: s
     role: "Software Engineer Intern",
     where: "SkyDrop, Seattle, WA",
     when: "Mar – Jun 2026",
-    what: "Built an OpenCV prototype that detects ArUco markers and measures how far off center they are, and a Next.js and Supabase calendar and task planner for a 50-person team.",
+    what: "Built an OpenCV prototype that detects ArUco markers and measures how far off center they are. Ran simulated drone landings in ROS 2 and Gazebo to check whether the drone landed on target. Also built a Next.js and Supabase calendar and task planner for a 50-person team.",
     href: "/experience/skydrop",
     more: "More about SkyDrop",
   },

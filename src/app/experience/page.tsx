@@ -73,8 +73,8 @@ export default function ExperiencePage() {
             <h2>SkyDrop</h2>
             <p className={styles.meta}>Software Engineer Intern · Seattle, WA · Mar – Jun 2026</p>
             <p>
-              I built a prototype that helps a drone find its landing marker, and a calendar and task planner for the
-              50-person team.
+              I built a prototype that helps a drone find its landing marker, and ran simulated landings in ROS 2 and
+              Gazebo. I also built a calendar and task planner for the 50-person team.
             </p>
             <Link href="/experience/skydrop" className={styles.button}>See how it works</Link>
           </div>

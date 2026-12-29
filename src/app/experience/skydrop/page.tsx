@@ -6,7 +6,7 @@ import styles from "@/components/desk/pages.module.css";
 
 export const metadata: Metadata = {
   title: "SkyDrop — Zeen Zheng",
-  description: "An OpenCV prototype that helps a drone find its landing marker, and a task planner for a 50-person team.",
+  description: "An OpenCV prototype that helps a drone find its landing marker, simulated landings in ROS 2 and Gazebo, and a task planner for a 50-person team.",
 };
 
 /** [column, row, length, colour] on the paper calendar. */
@@ -31,8 +31,11 @@ export default function SkyDropPage() {
               measures how far off center they are.
             </p>
             <p>
-              Single readings jump around, so a 10-sample rolling average steadies them, ready for future simulated
-              landings.
+              Single readings jump around, so a 10-sample rolling average steadies them.
+            </p>
+            <p>
+              Separately, I ran simulated drone landings in ROS 2 and Gazebo to check whether the drone came down on its
+              target.
             </p>
           </div>
           <MarkerDemo />
