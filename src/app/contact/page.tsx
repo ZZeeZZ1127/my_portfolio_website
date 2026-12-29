@@ -16,7 +16,7 @@ export default function ContactPage() {
         <h1>Say hi</h1>
       </div>
       <div style={{ paddingInline: "4%" }}>
-        <div className={`${styles.sheet} ${styles.letter}`} style={{ paddingBottom: "22%" }}>
+        <div className={`${styles.sheet} ${styles.letter}`}>
           <p style={{ marginTop: 0 }}>
             I&apos;m always open to talking about new opportunities, interesting projects, or anything you found on this
             desk.

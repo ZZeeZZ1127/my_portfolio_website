@@ -8,7 +8,10 @@ import styles from "./desk.module.css";
 
 /** Each block is four characters: column, row, height and kind. This is the little tree. */
 const START = "000g 100g 010g 200g 110g 210g 001w 201s 002w 003l 103l 013l 004l";
-const TOP = 4;
+/** The highest level a block can sit on. */
+const TOP = 5;
+/** This many blocks in one column make every block jump. */
+const TALL = 5;
 const KEY = "desk-blocks";
 const CHANGED = "deskblocks";
 
@@ -17,7 +20,7 @@ const NAMES: Record<BlockKind, string> = { g: "grass", w: "wood", s: "stone", l:
 function read() {
   try {
     const saved = localStorage.getItem(KEY);
-    return saved && saved.split(" ").every((b) => /^[0-2][01][0-4][gwsl]$/.test(b)) ? saved : START;
+    return saved && saved.split(" ").every((b) => /^[0-3][0-2][0-5][gwsl]$/.test(b)) ? saved : START;
   } catch {
     return START;
   }
@@ -66,19 +69,34 @@ export default function BlockYard() {
     [saved],
   );
 
-  function add(i: number, j: number) {
-    const taken = new Set(blocks.filter((b) => b.i === i && b.j === j).map((b) => b.k));
-    let k = 0;
-    while (taken.has(k)) k += 1;
-    if (k <= TOP) {
-      sound.block();
-      save(`${saved} ${i}${j}${k}${kind}`);
-    }
-    // A column five high makes every block jump.
-    if (taken.size >= TOP) {
+  const taken = new Set(blocks.map((b) => b.id.slice(0, 3)));
+  const free = (i: number, j: number, k: number) => i <= 3 && j <= 2 && i + j <= 3 && k <= TOP && !taken.has(`${i}${j}${k}`);
+
+  function put(i: number, j: number, k: number) {
+    sound.block();
+    save(`${saved} ${i}${j}${k}${kind}`);
+    if (blocks.filter((b) => b.i === i && b.j === j).length + 1 >= TALL) {
       sound.cheer();
       setParty(true);
     }
+  }
+
+  /** First free place in a column from height `k` up, or anywhere in it once the top is reached. */
+  function stack(i: number, j: number, k: number) {
+    for (let h = k; h <= TOP; h++) if (free(i, j, h)) return put(i, j, h);
+    for (let h = 0; h < k; h++) if (free(i, j, h)) return put(i, j, h);
+  }
+
+  /** A block goes against the face that was clicked, even with nothing under it. */
+  function build(b: { i: number; j: number; k: number }, face?: string) {
+    if (face === "left" && free(b.i, b.j + 1, b.k)) return put(b.i, b.j + 1, b.k);
+    if (face === "right" && free(b.i + 1, b.j, b.k)) return put(b.i + 1, b.j, b.k);
+    stack(b.i, b.j, b.k + 1);
+  }
+
+  /** From the keyboard: on top of whatever the column already holds. */
+  function pile(i: number, j: number) {
+    stack(i, j, Math.max(-1, ...blocks.filter((b) => b.i === i && b.j === j).map((b) => b.k)) + 1);
   }
 
   return (
@@ -89,7 +107,7 @@ export default function BlockYard() {
           key={b.id}
           transform={`translate(${28 + (b.i - b.j) * 28} ${96 + (b.i + b.j) * 13 - b.k * 32})`}
           className={styles.block}
-          onClick={() => add(b.i, b.j)}
+          onClick={(e) => build(b, (e.target as SVGElement).dataset.face)}
         >
           <g className={party ? styles.jump : undefined} style={{ animationDelay: `${(b.i + b.j) * 0.08 + b.k * 0.05}s` }}>
             <Block kind={b.kind} />
@@ -99,7 +117,7 @@ export default function BlockYard() {
       {/* The same six columns for keyboards and screen readers. */}
       {COLUMNS.map(([i, j]) => (
         <g key={`${i}${j}`} className={styles.column} transform={`translate(${28 + (i - j) * 28} ${96 + (i + j) * 13})`}>
-          <Toy label={`Stack a ${NAMES[kind]} block on column ${i + 1}, row ${j + 1}`} onUse={() => add(i, j)}>
+          <Toy label={`Stack a ${NAMES[kind]} block on column ${i + 1}, row ${j + 1}`} onUse={() => pile(i, j)}>
             <path d="M0 13 L28 0 L56 13 L28 26 Z" />
           </Toy>
         </g>
@@ -117,7 +135,7 @@ export default function BlockYard() {
         {saved !== START && (
           <Toy label="Put the blocks back" onUse={() => { sound.block(); save(START); }}>
             <path d="M-8 82 H84 V110 H-8 Z" fill="transparent" />
-            <text x="38" y="103" textAnchor="middle" fontFamily="var(--font-hand)" fontSize="23" fill="var(--ink)">start over</text>
+            <text x="38" y="103" textAnchor="middle" fontFamily="var(--font-hand)" fontSize="23" fill="var(--desk-note)">start over</text>
           </Toy>
         )}
       </g>

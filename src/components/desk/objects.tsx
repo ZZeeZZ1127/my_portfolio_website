@@ -603,14 +603,15 @@ export function Block({ kind }: { kind: BlockKind }) {
   const m = MATERIALS[kind];
   return (
     <g stroke="var(--edge)" strokeWidth="1">
-      <path d="M0 13 L28 0 L56 13 L28 26 Z" fill={m.top} />
-      <path d="M0 13 L28 26 V58 L0 45 Z" fill={m.left} />
-      <path d="M56 13 L28 26 V58 L56 45 Z" fill={m.right} />
+      <path data-face="top" d="M0 13 L28 0 L56 13 L28 26 Z" fill={m.top} />
+      <path data-face="left" d="M0 13 L28 26 V58 L0 45 Z" fill={m.left} />
+      <path data-face="right" d="M56 13 L28 26 V58 L56 45 Z" fill={m.right} />
       {m.trim && (
         <path
           d="M0 13 L28 26 L56 13 V22 L49 25 V29 L42 32 V29 L28 35 L21 32 V36 L14 33 V28 L0 22 Z"
           fill={m.trim}
           stroke="none"
+          pointerEvents="none"
         />
       )}
     </g>

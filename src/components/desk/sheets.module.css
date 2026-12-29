@@ -73,6 +73,7 @@
 .resume dd { margin: 0; }
 
 /* ── Letter ── */
+.letter { padding-bottom: 22%; }
 .letter p { margin: 16px 0 0; max-width: 32em; font-size: 19px; }
 .letter .address { margin-top: 28px; font-size: clamp(20px, 3vw, 28px); font-weight: 700; overflow-wrap: anywhere; }
 .row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
@@ -83,6 +84,24 @@
 /* ── Small print ── */
 .plain h2 { margin-top: 34px; font-size: 28px; }
 .plain p { margin: 10px 0 0; font-size: 18px; }
+
+/* the whole letter fits a laptop window */
+@media (min-width: 721px) and (max-height: 960px) {
+  .narrow:has(.letter) { --sheet-width: 740px; padding-block: 0 24px; }
+  .narrow:has(.letter) .heading { margin-bottom: 14px; }
+  .narrow:has(.letter) .heading h1 { font-size: 52px; }
+  .letter { padding: 30px 40px 19%; }
+  .letter p { font-size: 18px; }
+  .letter .address { margin-top: 16px; font-size: 24px; }
+  .letter .row { margin-top: 14px; }
+  .letter ul { margin-top: 12px; }
+}
+@media (min-width: 721px) and (max-height: 720px) {
+  .narrow:has(.letter) { --sheet-width: 580px; }
+  .narrow:has(.letter) .heading { margin-bottom: 8px; }
+  .narrow:has(.letter) .heading h1 { font-size: 44px; }
+  .letter { padding: 22px 32px 19%; }
+}
 
 @media (max-width: 600px) {
   .resume dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }

@@ -1,6 +1,6 @@
 /**
- * Small sounds made in the browser; there are no audio files. Every one answers
- * a click, and the radio on the desk turns them all off.
+ * Small sounds made in the browser, except the net, which is a recording. Every one
+ * answers a click, and the radio on the desk turns them all off.
  */
 
 let context: AudioContext | undefined;
@@ -50,8 +50,8 @@ function tone(from: number, to: number, seconds: number, volume: number, type: O
   osc.stop(start + seconds);
 }
 
-/** Plays samples from a function of time, through a filter that can slide to a second frequency. */
-function noise(seconds: number, sample: (t: number) => number, type: BiquadFilterType, frequency: number, delay = 0, slideTo = frequency) {
+/** Plays samples from a function of time through a filter. */
+function noise(seconds: number, sample: (t: number) => number, type: BiquadFilterType, frequency: number, delay = 0) {
   const ctx = audio();
   if (!ctx) return;
   const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * seconds), ctx.sampleRate);
@@ -61,13 +61,29 @@ function noise(seconds: number, sample: (t: number) => number, type: BiquadFilte
   const filter = ctx.createBiquadFilter();
   source.buffer = buffer;
   filter.type = type;
-  filter.frequency.setValueAtTime(frequency, ctx.currentTime + delay);
-  filter.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + delay + seconds);
+  filter.frequency.value = frequency;
   source.connect(filter).connect(output);
   source.start(ctx.currentTime + delay);
 }
 
 const hiss = () => Math.random() * 2 - 1;
+
+/**
+ * A real ball through a real net, cut from "basketball through hoop" by 21100495 (CC0):
+ * https://freesound.org/people/21100495/sounds/655323/
+ */
+let net: Promise<AudioBuffer | null> | undefined;
+
+function loadNet(ctx: AudioContext) {
+  net ??= fetch("/sounds/swish.m4a")
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+    .then((data) => ctx.decodeAudioData(data))
+    .catch(() => {
+      net = undefined; // the next shot tries again
+      return null;
+    });
+  return net;
+}
 
 /** Karplus–Strong: a burst of noise in a short loop sounds like a plucked string. */
 function pluck(frequency: number, delay: number) {
@@ -115,14 +131,24 @@ export const sound = {
   rim() {
     tone(420, 380, 0.18, 0.25, "square");
   },
-  /** Nothing but net: the ball brushes through, then the cords whip back and settle. */
-  swish() {
-    // The cords pass one after another, so the hiss is slightly ragged.
-    const cords = Array.from({ length: 40 }, () => 0.45 + Math.random() * 0.55);
-    const ragged = (t: number) => hiss() * cords[Math.floor(t * 110) % cords.length];
-    noise(0.34, (t) => ragged(t) * Math.min(1, t / 0.03) * Math.exp(-t * 9) * 1.5, "bandpass", 5200, 0, 1900);
-    noise(0.16, (t) => hiss() * Math.sin((Math.PI * t) / 0.16) * 0.7, "bandpass", 750, 0.02, 420);
-    noise(0.2, (t) => ragged(t) * Math.min(1, t / 0.01) * Math.exp(-t * 22) * 0.7, "bandpass", 3200, 0.24, 2200);
+  /** Fetches the net sound while the ball is still in the air. */
+  aim() {
+    const ctx = audio();
+    if (ctx) void loadNet(ctx);
+  },
+  async swish() {
+    const ctx = audio();
+    if (!ctx) return;
+    const asked = performance.now();
+    const buffer = await loadNet(ctx);
+    // On a slow connection, silence beats a swish after the ball has landed.
+    if (!buffer || performance.now() - asked > 400) return;
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    gain.gain.value = 1.5;
+    source.connect(gain).connect(output);
+    source.start();
   },
   block() {
     tone(280, 150, 0.09, 0.5, "triangle");

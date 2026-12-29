@@ -84,6 +84,7 @@ export default function Ball({ court }: { court: Court }) {
 
   function shoot() {
     if (flying) return;
+    sound.aim();
     if (prefersStill()) {
       sound.swish();
       score();

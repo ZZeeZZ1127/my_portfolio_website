@@ -151,10 +151,10 @@ const SLEEVES: Record<SongId, string> = {
 };
 
 /** Pull a record out to see where to listen. 晴天 means "sunny day", so it stops the rain. */
-function RecordRack({ playing, onPlay, tag = "translate(-2 124) rotate(-0.6)" }: {
+function RecordRack({ playing, onPlay, tag = "translate(-2 78) rotate(-0.6)" }: {
   playing: SongId | null;
   onPlay: (id: SongId | null) => void;
-  /** Where the "Listen on Spotify" slip goes. */
+  /** Where the "Listen on Spotify" slip goes: across the sleeves, so it stays on the desk. */
   tag?: string;
 }) {
   const song = SONGS.find((s) => s.id === playing);
@@ -190,17 +190,18 @@ function RecordRack({ playing, onPlay, tag = "translate(-2 124) rotate(-0.6)" }:
   );
 }
 
+/** Drawn wider than the scene, for windows that are wider than it. */
 function DeskTop({ w, back, front, h }: { w: number; back: number; front: number; h: number }) {
   return (
     <>
-      <path d={`M0 ${back - 12} H${w} V${back} H0 Z`} fill="var(--shadow)" />
-      <path d={`M0 ${back + 3} L${w * 0.4} ${back - 2} L${w} ${back + 2} V${front} H0 Z`} fill="var(--wood)" />
+      <path d={`M${-w} ${back - 12} H${w * 2} V${back + 3} H${-w} Z`} fill="var(--shadow)" />
+      <path d={`M${-w} ${back + 3} H0 L${w * 0.4} ${back - 2} L${w} ${back + 2} H${w * 2} V${front} H${-w} Z`} fill="var(--wood)" />
       <path
-        d={`M0 ${back + 50} C${w * 0.3} ${back + 40} ${w * 0.5} ${back + 66} ${w} ${back + 48} M0 ${front - 44} C${w * 0.25} ${front - 60} ${w * 0.7} ${front - 30} ${w} ${front - 52}`}
+        d={`M${-w} ${back + 62} L0 ${back + 50} C${w * 0.3} ${back + 40} ${w * 0.5} ${back + 66} ${w} ${back + 48} L${w * 2} ${back + 36} M${-w} ${front - 30} L0 ${front - 44} C${w * 0.25} ${front - 60} ${w * 0.7} ${front - 30} ${w} ${front - 52} L${w * 2} ${front - 70}`}
         stroke="var(--wood-line)" strokeWidth="3" fill="none"
       />
-      <path d={`M0 ${front} H${w} V${h} H0 Z`} fill="var(--wood-deep)" />
-      <path d={`M0 ${front} H${w} V${front + 7} H0 Z`} fill="var(--shadow)" />
+      <path d={`M${-w} ${front} H${w * 2} V${h} H${-w} Z`} fill="var(--wood-deep)" />
+      <path d={`M${-w} ${front} H${w * 2} V${front + 7} H${-w} Z`} fill="var(--shadow)" />
     </>
   );
 }
@@ -223,14 +224,14 @@ type Toys = {
 
 function WideScene({ weather, pets, playing, onPlay }: Toys) {
   return (
-    <svg viewBox="0 0 1600 900" className={styles.wide} role="group" aria-label="Zeen's desk">
+    <svg viewBox="0 20 1600 845" className={styles.wide} role="group" aria-label="Zeen's desk">
       <Place x={700} y={46} s={0.93}><SeattleWindow id="pane-wide" {...weather} /></Place>
       <Place x={1112} y={40}><Spot href="/experience" label="Experience: map of where I've been"><TravelMap /></Spot></Place>
       <Movable label="Pennant, number 30." x={1118} y={306} box={[20, 20, 1420, 470]}><Place x={0} y={0} r={-3}><Pennant /></Place></Movable>
       <Movable label="Sticky note: 2022, watched my first live NBA game on TV. Warriors won the championship. I peaked early as a fan." x={1286} y={296} box={[20, 20, 1420, 470]}><Place x={0} y={0} r={3}><StickyNote /></Place></Movable>
       <Place x={1462} y={250} r={3} s={0.8}><PlayGuitar /></Place>
 
-      <DeskTop w={1600} back={628} front={858} h={900} />
+      <DeskTop w={1600} back={628} front={858} h={865} />
 
       <Place x={36} y={534} s={0.84}><BlockYard /></Place>
       <Place x={300} y={486} r={-2}><Spot href="/about" label="About me"><PhotoFrame /></Spot></Place>
@@ -292,8 +293,8 @@ function CompactScene({ weather, pets, playing, onPlay }: Toys) {
       {/* Music corner */}
       <Place x={504} y={1126}><SoundSwitch size={32} y={140} /></Place>
       <Place x={704} y={1138}><PlaySticks /></Place>
-      <Place x={36} y={1292}><RecordRack playing={playing} onPlay={onPlay} tag="translate(-8 108) scale(1.55)" /></Place>
       <Place x={424} y={1310} s={1.6}><PlayKeyboard /></Place>
+      <Place x={36} y={1292}><RecordRack playing={playing} onPlay={onPlay} tag="translate(-8 62) scale(1.55)" /></Place>
 
       <Flyer state={pets.drone} visit={[-118, -330]} land={[-16, 92]}>
         <Place x={130} y={796} s={0.92}><Spot href="/experience/skydrop" label="SkyDrop: the drone and its landing marker"><Drone /></Spot></Place>

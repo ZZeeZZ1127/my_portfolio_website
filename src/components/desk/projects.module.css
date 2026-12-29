@@ -1,10 +1,10 @@
-/* The whole computer fits the browser window, with the footer just below it.
+/* The whole computer fits the browser window, footer included.
    Height sets width, and narrow windows cap the height, so it keeps a monitor's shape. */
 .page {
   --cat-width: 190px;
   --above: calc(var(--cat-width) * 0.38 + 6px);
   --stand: 74px;
-  --monitor: max(340px, min(100svh - 74px - var(--above) - var(--stand), (100vw - 190px) / 1.35));
+  --monitor: max(300px, min(100svh - var(--header) - var(--footer) - var(--above) - var(--stand), (100vw - 190px) / 1.35));
   flex: 1;
   display: grid;
   /* room for the mug on the left; the computer is centered whenever it can be */
@@ -133,6 +133,6 @@
 }
 @media (max-width: 720px) {
   /* the header takes two lines here */
-  .page { --cat-width: 140px; --stand: 62px; --monitor: max(340px, 100svh - 115px - var(--above) - var(--stand)); grid-template-columns: minmax(0, 1fr); }
+  .page { --cat-width: 140px; --stand: 62px; --monitor: max(340px, 100svh - 115px - var(--footer) - var(--above) - var(--stand)); grid-template-columns: minmax(0, 1fr); }
   .mug { display: none; }
 }

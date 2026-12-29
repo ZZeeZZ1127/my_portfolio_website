@@ -20,9 +20,6 @@ export const metadata: Metadata = {
   title: "Zeen Zheng — Portfolio",
   description:
     "Zeen Zheng studies computer science at the University of Washington. Have a look around the desk.",
-  icons: {
-    icon: "/favicon.svg",
-  },
   openGraph: {
     title: "Zeen Zheng — Portfolio",
     description:
