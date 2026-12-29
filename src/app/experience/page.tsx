@@ -3,13 +3,14 @@ import Link from "next/link";
 import BigMap from "@/components/desk/BigMap";
 import HiddenFunction from "@/components/desk/HiddenFunction";
 import TalkList from "@/components/desk/TalkList";
+import Timeline from "@/components/desk/Timeline";
 import { Drone, LandingPad, Phone, Robot } from "@/components/desk/objects";
 import styles from "@/components/desk/pages.module.css";
 
 export const metadata: Metadata = {
   title: "Experience — Zeen Zheng",
   description:
-    "Research at Montana State University, software and AI work at SkyDrop and VerifAI in Seattle, and MIT Beaver Works Summer Institute.",
+    "Incoming SDE intern at Amazon. Research at Montana State University, software and AI work at SkyDrop and VerifAI in Seattle, and MIT Beaver Works Summer Institute.",
 };
 
 export default function ExperiencePage() {
@@ -18,6 +19,7 @@ export default function ExperiencePage() {
       <section className={styles.top}>
         <h1>Where I&apos;ve been</h1>
         <BigMap />
+        <Timeline />
       </section>
 
       <section id="bozeman" className={`${styles.band} ${styles.paper}`}>
@@ -70,7 +72,7 @@ export default function ExperiencePage() {
             </p>
             <Link href="/experience/skydrop" className={styles.button}>See how it works</Link>
           </div>
-          <div className={styles.copy}>
+          <div id="verifai" className={styles.copy}>
             <svg viewBox="0 0 330 250" className={styles.art} aria-hidden="true">
               <g transform="translate(96 4) rotate(3)"><Phone /></g>
             </svg>
@@ -117,7 +119,7 @@ export default function ExperiencePage() {
                 CNN models, reaching 92% classification accuracy.
               </p>
             </div>
-            <div className={styles.copy}>
+            <div id="think-academy" className={styles.copy}>
               <h2>Think Academy</h2>
               <p className={styles.meta}>Academic Operations Assistant · Bellevue, WA · Dec 2024 – Aug 2025</p>
               <p>

@@ -22,6 +22,10 @@ export default function DeskHome() {
         <p>Welcome to my desk! Have a look around.</p>
         <div className={styles.actions}>
           <Link href="/resume" className={styles.resume}>See my résumé</Link>
+          <div className={styles.ticket}>
+            <span>Incoming</span>
+            <strong>SDE Intern @ Amazon</strong>
+          </div>
           {talkAhead && (
             <div className={styles.ticket}>
               <span>Next talk</span>

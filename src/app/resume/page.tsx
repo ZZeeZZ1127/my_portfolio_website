@@ -11,7 +11,12 @@ export const metadata: Metadata = {
   description: "University of Washington, B.S. in Computer Science.",
 };
 
-const JOBS = [
+const JOBS: { role: string; where: string; when: string; what?: string; href?: string; more?: string }[] = [
+  {
+    role: "Incoming SDE Intern",
+    where: "Amazon, Global Payments Tech, Seattle, WA",
+    when: "Up next",
+  },
   {
     role: "Undergraduate Research Fellow, HACR Lab",
     where: "Montana State University, Bozeman, MT",
@@ -85,8 +90,8 @@ export default function ResumePage() {
                 <span className={styles.meta}>{j.when}</span>
               </header>
               <div className={styles.meta}>{j.where}</div>
-              <p>{j.what}</p>
-              <p><Link href={j.href}>{j.more}</Link></p>
+              {j.what && <p>{j.what}</p>}
+              {j.href && <p><Link href={j.href}>{j.more}</Link></p>}
             </article>
           ))}
         </section>
