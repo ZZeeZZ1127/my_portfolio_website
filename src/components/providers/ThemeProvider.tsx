@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 
 type Theme = "dark" | "light";
 
@@ -18,38 +18,50 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
+const KEY = "theme";
+const CHANGED = "themechange";
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(CHANGED, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(CHANGED, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+/** Used when the browser blocks storage, so the lamp still works for this visit. */
+let unsaved: Theme = "dark";
+
+function read(): Theme {
+  try {
+    return localStorage.getItem(KEY) === "light" ? "light" : "dark";
+  } catch {
+    return unsaved;
+  }
+}
+
 export default function ThemeProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore<Theme>(subscribe, read, () => "dark");
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored === "light" || stored === "dark") {
-      setTheme(stored);
-    } else {
-      setTheme("dark");
+    // Read again: the first render always assumes the lamp is on.
+    document.documentElement.classList.toggle("dark", read() === "dark");
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    unsaved = read() === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem(KEY, unsaved);
+    } catch {
+      // Storage is blocked: `unsaved` keeps the choice.
     }
-    setMounted(true);
+    window.dispatchEvent(new Event(CHANGED));
   }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    localStorage.setItem("theme", theme);
-  }, [theme, mounted]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

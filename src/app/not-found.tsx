@@ -1,21 +1,19 @@
-import TerminalPrompt from "@/components/ui/TerminalPrompt";
-import Button from "@/components/ui/Button";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Drone } from "@/components/desk/objects";
+import styles from "@/components/desk/pages.module.css";
+
+export const metadata: Metadata = { title: "Page not found — Zeen Zheng" };
 
 export default function NotFound() {
   return (
-    <main className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center px-6">
-      <div className="max-w-md w-full text-center">
-        <TerminalPrompt command="404: Resource Not Found" />
-
-        <p className="text-[var(--color-text-secondary)] leading-relaxed mt-4 mb-8 font-mono text-sm">
-          <span className="text-[var(--color-terminal-error)]">&gt; </span>
-          The requested resource could not be located on this server.
-        </p>
-
-        <Button href="/" variant="secondary">
-          $ cd ~
-        </Button>
+    <section className={styles.top}>
+      <div className={styles.copy}>
+        <svg viewBox="0 0 262 130" width="300" style={{ maxWidth: "100%", marginBottom: 32, overflow: "visible" }} aria-hidden="true"><Drone /></svg>
+        <h1>Page not found</h1>
+        <p>The drone looked around and couldn&apos;t find this one.</p>
+        <Link href="/" className={styles.button}>Back to the desk</Link>
       </div>
-    </main>
+    </section>
   );
 }

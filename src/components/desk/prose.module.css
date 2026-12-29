@@ -1,0 +1,43 @@
+/* Blog post body, written in MDX. */
+.title { margin: 0; font: 400 clamp(36px, 5vw, 54px)/1.08 var(--font-cut), Impact, sans-serif; text-wrap: balance; }
+
+.prose { margin-top: 32px; font-size: 18px; line-height: 1.65; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2, .prose h3, .prose h4 { margin-bottom: 0; font-family: var(--font-cut), Impact, sans-serif; font-weight: 400; line-height: 1.2; text-wrap: balance; }
+.prose h2 { margin-top: 1.5em; font-size: 32px; }
+.prose h3 { margin-top: 1.4em; font-size: 26px; }
+.prose h4 { margin-top: 1.4em; font-size: 22px; }
+.prose p { margin-bottom: 0; line-height: inherit; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.4em; }
+.prose blockquote { padding: 14px 20px; background: var(--sheet-warm); }
+.prose hr { margin-block: 2.2em; border: 0; border-top: 2px solid var(--edge-dark); }
+.prose img { max-width: 100%; height: auto; }
+
+.prose code { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 0.86em; }
+.prose :not(pre) > code { padding: 0.12em 0.36em; border-radius: 4px; background: color-mix(in srgb, var(--rain-blue) 22%, transparent); }
+
+.code { position: relative; }
+.code > span { position: absolute; top: 8px; right: 14px; font-size: 14px; opacity: 0.8; }
+.code pre {
+  overflow-x: auto;
+  padding: 20px;
+  border-radius: 4px 7px 3px 8px;
+  background: #fffdf6;
+  color: #26302b;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.code > span + pre { padding-top: 38px; }
+.code pre span { color: var(--shiki-light); }
+:global(.dark) .code pre { background: #161f1b; color: #ece0c2; }
+:global(.dark) .code pre span { color: var(--shiki-dark); }
+
+.table { overflow-x: auto; }
+.table table { border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.table th, .table td { min-width: 8em; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--edge-dark); text-align: left; vertical-align: top; }
+:global(.dark) .table :is(th, td) { border-color: var(--edge); }
+
+.back { margin: 48px 0 0; font-size: 18px; }

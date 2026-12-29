@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import CertificationsDisplay from "@/components/sections/CertificationsDisplay";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Certifications — Zeen Zheng",
-  description: "Cisco Certified Network Associate (CCNA 200-301).",
-};
-
+/** Old address; the CCNA now lives on the résumé. */
 export default function CertificationsPage() {
-  return <CertificationsDisplay />;
+  redirect("/resume#certification");
 }

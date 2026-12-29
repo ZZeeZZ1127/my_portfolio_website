@@ -1,0 +1,90 @@
+/* Pages that are a sheet of paper lying on the desk: blog, résumé, contact, small print. */
+.table {
+  flex: 1;
+  padding: clamp(12px, 2vw, 24px) max(16px, calc((100% - var(--sheet-width, 960px)) / 2)) clamp(56px, 7vw, 96px);
+  background: linear-gradient(transparent 200px, var(--shadow) 200px, var(--shadow) 208px, var(--wood) 208px);
+}
+.narrow { --sheet-width: 820px; }
+
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-bottom: 28px; }
+.heading h1 { margin: 0; font: 900 clamp(44px, 6vw, 80px)/1 var(--font-cut), Impact, sans-serif; }
+
+.sheet {
+  position: relative;
+  padding: clamp(28px, 4.5vw, 60px) clamp(20px, 5vw, 64px) clamp(36px, 5vw, 68px);
+  background: var(--sheet);
+  color: var(--sheet-ink);
+  border-radius: 5px 9px 4px 8px;
+  box-shadow: 6px 10px 0 var(--shadow);
+}
+:where(.sheet) h2 { margin: 0; font: 400 clamp(28px, 3.2vw, 36px)/1.15 var(--font-cut), Impact, sans-serif; text-wrap: balance; }
+:where(.sheet) p { line-height: 1.55; }
+.meta { font-size: 16px; line-height: 1.5; opacity: 0.86; }
+.sheet a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ── Notebook ── */
+.notebook { padding-left: clamp(52px, 9vw, 116px); }
+.notebook::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: clamp(34px, 6vw, 76px);
+  border-right: 2px solid var(--rain-blue);
+  background: radial-gradient(circle at 50% 50%, var(--wood-deep) 0 7px, transparent 8px) 50% 24px / 100% 64px;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 4px 7px 3px 8px;
+  background: var(--cream-deep);
+  color: #26302b;
+  font-size: 16px;
+  text-decoration: none;
+}
+.tags a:hover { text-decoration: underline; }
+.tags a[aria-current] { background: var(--yolk); font-weight: 700; }
+
+.posts { margin: 0; padding: 0; list-style: none; }
+.posts li { padding: 26px 0; border-top: 2px solid color-mix(in srgb, var(--rain-blue) 45%, transparent); }
+.posts li:first-child { padding-top: 0; border-top: 0; }
+.posts li:last-child { padding-bottom: 0; }
+.posts h2 a { text-decoration: none; }
+.posts h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.posts p { margin: 8px 0 0; max-width: 38em; font-size: 18px; }
+.posts .meta { font-size: 16px; }
+
+/* ── Résumé ── */
+.resume section { margin-top: 44px; }
+.resume section > h2 { padding-bottom: 8px; border-bottom: 2px solid var(--edge-dark); }
+:global(.dark) .resume section > h2 { border-color: var(--edge); }
+.who { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.who h2 { font-size: clamp(38px, 5vw, 56px); line-height: 1; }
+.who svg { flex: none; width: clamp(60px, 9vw, 84px); transform: rotate(5deg); overflow: visible; }
+.entry { margin-top: 22px; }
+.entry header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; }
+.entry h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; }
+.entry p, .resume dd { margin: 6px 0 0; font-size: 17px; }
+.resume dl { margin: 18px 0 0; display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 12px 20px; font-size: 17px; line-height: 1.5; }
+.resume dt { font-weight: 700; }
+.resume dd { margin: 0; }
+
+/* ── Letter ── */
+.letter p { margin: 16px 0 0; max-width: 32em; font-size: 19px; }
+.letter .address { margin-top: 28px; font-size: clamp(20px, 3vw, 28px); font-weight: 700; overflow-wrap: anywhere; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
+.letter ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 32px 0 0; padding: 0; list-style: none; font-size: 18px; }
+.letter li a { display: inline-block; padding: 10px 0; }
+.envelope { position: relative; z-index: 1; display: block; width: 100%; margin-top: -17%; overflow: visible; }
+
+/* ── Small print ── */
+.plain h2 { margin-top: 34px; font-size: 28px; }
+.plain p { margin: 10px 0 0; font-size: 18px; }
+
+@media (max-width: 600px) {
+  .resume dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .resume dd { margin-bottom: 14px; }
+}

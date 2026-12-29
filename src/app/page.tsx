@@ -1,5 +1,5 @@
-import HeroSection from "@/components/sections/HeroSection";
+import DeskHome from "@/components/desk/DeskHome";
 
 export default function HomePage() {
-  return <HeroSection />;
+  return <DeskHome />;
 }

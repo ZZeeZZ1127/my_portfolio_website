@@ -16,10 +16,6 @@ export default function MobileNav({ links }: { links: LinkItem[] }) {
   const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    close();
-  }, [pathname, close]);
-
-  useEffect(() => {
     if (!open) return;
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") close();
@@ -88,6 +84,7 @@ export default function MobileNav({ links }: { links: LinkItem[] }) {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={close}
                 className={`font-mono text-sm px-3 py-2 rounded transition-colors ${
                   isActive
                     ? "text-[var(--color-accent)] bg-[var(--color-surface-hover)]"

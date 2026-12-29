@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import BlogPostContent from "@/components/sections/BlogPostContent";
+import Link from "next/link";
+import PostBody from "@/components/desk/PostBody";
+import { formatDate } from "@/components/desk/format";
+import prose from "@/components/desk/prose.module.css";
+import styles from "@/components/desk/sheets.module.css";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 
 export async function generateStaticParams() {
@@ -32,5 +36,15 @@ export default async function BlogPostPage({
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  return <BlogPostContent post={post} />;
+  const { title, date } = post.frontmatter;
+  return (
+    <div className={`${styles.table} ${styles.narrow}`}>
+      <article className={styles.sheet}>
+        <h1 className={prose.title}>{title}</h1>
+        <p className={styles.meta} style={{ marginTop: 14 }}>{formatDate(date)} · {post.readingTime}</p>
+        <PostBody source={post.content} />
+        <p className={prose.back}><Link href="/blog">All posts</Link></p>
+      </article>
+    </div>
+  );
 }
