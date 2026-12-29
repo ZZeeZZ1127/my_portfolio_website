@@ -25,7 +25,7 @@ export default function BigMap() {
         <path d="M4 14 L992 4 L998 540 L10 548 Z" fill="var(--cream)" />
         <path d="M334 11 L340 545 M664 8 L668 543" stroke="var(--cream-deep)" strokeWidth="3" />
         <path d={outline(project)} fill="var(--moss-light)" stroke="var(--cream)" strokeWidth="4" strokeLinejoin="round" />
-        <g fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round">
+        <g fill="none" stroke="var(--route)" strokeWidth="4" strokeLinecap="round">
           {/* Every trip starts from Seattle. */}
           <path d={`M${seattle} Q480 40 ${cambridge}`} />
           <path d={`M${seattle} L${cheney}`} />

@@ -179,7 +179,7 @@ export function TravelMap({ big = false }: { big?: boolean }) {
       <Cut d="M0 4 L336 0 L340 226 L3 231 Z" fill="var(--cream)" lift={7} />
       <path d="M112 3 L114 229 M225 2 L227 228" stroke="var(--cream-deep)" strokeWidth="2" />
       <path d={US_PATH} fill="var(--moss-light)" stroke="var(--cream)" strokeWidth="2" strokeLinejoin="round" />
-      <g fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinecap="round">
+      <g fill="none" stroke="var(--route)" strokeWidth="2.4" strokeLinecap="round">
         {/* Every trip starts from Seattle. */}
         <path d={`M${SEATTLE.join(" ")} Q150 40 ${CAMBRIDGE.join(" ")}`} />
         <path d={`M${SEATTLE.join(" ")} L${CHENEY.join(" ")}`} />
