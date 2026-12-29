@@ -18,10 +18,29 @@ export default function PrivacyPage() {
         <section>
           <h2>Data collection</h2>
           <p>
-            This site does not collect, store, or process personal data. There are no
-            cookies, no analytics scripts, and no tracking of any kind. If you switch the
+            This site has no cookies, no ads, and no accounts. I can&apos;t see who you are.
+            If you switch the
             lamp on or off, or stack blocks on the desk, that is saved only in your own
             browser.
+          </p>
+        </section>
+
+        <section>
+          <h2>Visit counts</h2>
+          <p>
+            I use Vercel Web Analytics to see how many people visit and which pages they
+            open. It records the page, the site that linked here, the approximate location
+            (country, region, and city), and the type of device and browser. It uses no cookies and
+            doesn&apos;t follow you to other sites. To count visitors, Vercel makes an
+            anonymous code from the request and discards it after 24 hours. Read{" "}
+            <a
+              href="https://vercel.com/docs/analytics/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              how Vercel handles this data
+            </a>
+            .
           </p>
         </section>
 

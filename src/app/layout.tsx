@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import DeskShell from "@/components/desk/DeskShell";
 import SkipToContent from "@/components/layout/SkipToContent";
@@ -50,6 +51,8 @@ export default function RootLayout({
           <SkipToContent />
           <DeskShell>{children}</DeskShell>
         </ThemeProvider>
+        {/* Visit counts, without cookies. The script exists only on Vercel. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
