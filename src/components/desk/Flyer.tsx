@@ -32,7 +32,8 @@ export default function Flyer({ state, x, y, s, visit, land, children }: {
 /** A loop through every part of the page on screen, from wherever the drone is back to its hover. */
 function flight(g: SVGGElement, middle: XY, half: XY): Keyframe[] {
   const now = new DOMMatrix(getComputedStyle(g).transform);
-  const toScene = g.ownerSVGElement!.getScreenCTM()!.inverse();
+  // The wide desk moves the drone's group aside, so measure from the group.
+  const toScene = (g.parentElement as unknown as SVGGraphicsElement).getScreenCTM()!.inverse();
   const page = g.closest("main")!.getBoundingClientRect();
   const a = new DOMPoint(Math.max(0, page.left), Math.max(0, page.top)).matrixTransform(toScene);
   const b = new DOMPoint(Math.min(innerWidth, page.right), Math.min(innerHeight, page.bottom)).matrixTransform(toScene);

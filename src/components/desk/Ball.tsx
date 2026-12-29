@@ -93,7 +93,12 @@ export default function Ball({ court }: { court: Court }) {
     // Never two misses in a row.
     const good = misses.current > 0 || Math.random() < 0.7;
     misses.current = good ? 0 : misses.current + 1;
-    const hops = good ? court.made : court.missed;
+    // The wide desk moves the ball's home aside, but not the hoop; the way back closes the difference.
+    const aside = new DOMMatrix(getComputedStyle(ball.current!.parentElement!).transform).e;
+    const hops = (good ? court.made : court.missed).map((hop): Hop => {
+      const [x, y, size] = hop.to;
+      return { ...hop, to: [x - aside * Math.min(1, Math.abs(x - home[0]) / 950), y, size] };
+    });
     let index = 0;
     let start = home;
     let began = performance.now();
@@ -102,7 +107,8 @@ export default function Ball({ court }: { court: Court }) {
 
     const step = (now: number) => {
       let hop = hops[index];
-      let t = (now - began) / hop.ms;
+      // The first frame can carry a time from just before the click.
+      let t = Math.max(0, (now - began) / hop.ms);
       while (t >= 1) {
         hop.sound?.();
         if (good && index === 0) score();
@@ -135,8 +141,10 @@ export default function Ball({ court }: { court: Court }) {
           <text x="50" y="-14" textAnchor="middle" className={styles.pop} fontFamily="var(--font-hand)" fontSize="28" fill="var(--cream)">swish!</text>
         )}
       </g>
-      <g ref={ball} transform={place(home, home)}>
-        <Toy label={made ? `Shoot the basketball again, ${made} made` : "Shoot the basketball"} onUse={shoot}><Basketball shadow={!flying} /></Toy>
+      <g className={styles.aside}>
+        <g ref={ball} transform={place(home, home)}>
+          <Toy label={made ? `Shoot the basketball again, ${made} made` : "Shoot the basketball"} onUse={shoot}><Basketball shadow={!flying} /></Toy>
+        </g>
       </g>
     </>
   );

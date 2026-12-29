@@ -265,12 +265,14 @@ function WideScene({ weather, pets, playing, onPlay }: Toys) {
       <DeskTop w={1600} back={628} front={858} h={865} />
 
       {/* Left: things to play with */}
-      <Place x={36} y={534} s={0.84}><BlockYard /></Place>
-      <Place x={230} y={706}><MarkerPad onUse={pets.roam} /></Place>
-      <g className={styles.beam} data-state={pets.drone}><LampLight d="M342 622 H372 L466 842 H236 Z" /></g>
-      <ellipse cx="360" cy="716" rx="60" ry="6" fill="var(--shadow)" className={styles.hoverShadow} data-state={pets.drone} />
-      <StartHere x={530} y={690} />
-      <TapToFly x={522} y={800} />
+      <g className={`${styles.aside} ${styles.farther}`}>
+        <Place x={36} y={534} s={0.84}><BlockYard /></Place>
+        <Place x={230} y={706}><MarkerPad onUse={pets.roam} /></Place>
+        <g className={styles.beam} data-state={pets.drone}><LampLight d="M342 622 H372 L466 842 H236 Z" /></g>
+        <ellipse cx="360" cy="716" rx="60" ry="6" fill="var(--shadow)" className={styles.hoverShadow} data-state={pets.drone} />
+        <StartHere x={530} y={690} />
+        <TapToFly x={522} y={800} />
+      </g>
 
       {/* Middle: the computer, with work in front of it */}
       <Place x={520} y={486} r={-2}><Spot href="/about" label="About me"><PhotoFrame /></Spot></Place>
@@ -291,11 +293,13 @@ function WideScene({ weather, pets, playing, onPlay }: Toys) {
         <RecordRack playing={playing} onPlay={onPlay} spread={{ x: -204, y: 188, step: 98, tag: "translate(-220 264) scale(0.96)" }} />
       </Place>
 
-      {/* These two fly over everything else. The drone visits the cat, up and to the right. */}
-      <Flyer state={pets.drone} x={242} y={550} s={0.86} visit={[366, -196]} land={[-8, 112]}>
-        <Spot href="/experience/skydrop" label="SkyDrop: the drone and its landing marker"><Drone /></Spot>
-      </Flyer>
+      {/* These two fly over everything else, the drone on top. It visits the cat, up and to the right. */}
       <Ball court={WIDE_COURT} />
+      <g className={`${styles.aside} ${styles.farther}`}>
+        <Flyer state={pets.drone} x={242} y={550} s={0.86} visit={[366, -196]} land={[-8, 112]}>
+          <Spot href="/experience/skydrop" label="SkyDrop: the drone and its landing marker"><Drone /></Spot>
+        </Flyer>
+      </g>
     </svg>
   );
 }
@@ -335,10 +339,10 @@ function CompactScene({ weather, pets, playing, onPlay }: Toys) {
         <RecordRack playing={playing} onPlay={onPlay} spread={{ x: -20, y: 178, step: 106, tag: "translate(-32 244) scale(1.45)" }} />
       </Place>
 
+      <Ball court={COMPACT_COURT} />
       <Flyer state={pets.drone} x={72} y={1130} s={0.92} visit={[-60, -664]} land={[-16, 92]}>
         <Spot href="/experience/skydrop" label="SkyDrop: the drone and its landing marker"><Drone /></Spot>
       </Flyer>
-      <Ball court={COMPACT_COURT} />
     </svg>
   );
 }
