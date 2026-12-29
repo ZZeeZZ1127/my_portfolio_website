@@ -3,9 +3,29 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import DeskScene from "./DeskScene";
+import { confetti } from "./confetti";
 import { zoomOut } from "./motion";
+import { sound } from "./sound";
 import { NEXT_TALK_ENDS, useIsBefore } from "./useIsBefore";
 import styles from "./desk.module.css";
+
+/** Good news: a click throws confetti. */
+function Ticket({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      className={styles.news}
+      onClick={(e) => {
+        confetti(e.currentTarget);
+        sound.cheer();
+      }}
+    >
+      <span className={styles.ticket}>
+        <small>{label}</small> <strong>{children}</strong>
+      </span>
+    </button>
+  );
+}
 
 export default function DeskHome() {
   const talkAhead = useIsBefore(NEXT_TALK_ENDS);
@@ -22,16 +42,8 @@ export default function DeskHome() {
         <p>Welcome to my desk! Have a look around.</p>
         <div className={styles.actions}>
           <Link href="/resume" className={styles.resume}>See my résumé</Link>
-          <div className={styles.ticket}>
-            <span>Incoming</span>
-            <strong>SDE Intern @ Amazon</strong>
-          </div>
-          {talkAhead && (
-            <div className={styles.ticket}>
-              <span>Next talk</span>
-              <strong>BSides Seattle · Mar 2027</strong>
-            </div>
-          )}
+          <Ticket label="Incoming">SDE Intern @ Amazon</Ticket>
+          {talkAhead && <Ticket label="Next talk">BSides Seattle · Mar 2027</Ticket>}
         </div>
       </div>
       <DeskScene />

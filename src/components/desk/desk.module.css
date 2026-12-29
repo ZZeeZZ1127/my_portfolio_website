@@ -260,13 +260,16 @@
   background: var(--yolk);
   color: #26302b;
   line-height: 1.2;
-  transform: rotate(-1.5deg);
+  text-align: left;
   mask:
     radial-gradient(circle 8px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
     radial-gradient(circle 8px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
 }
-.ticket + .ticket { transform: rotate(1deg); }
-.ticket span { font-size: 14px; }
+/* the button around a ticket: the punched mask would hide its focus ring */
+.news { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; transform: rotate(-1.5deg); }
+.news + .news { transform: rotate(1deg); }
+.news:active { scale: 0.96; }
+.ticket small { font-size: 14px; }
 .ticket strong { font-size: 17px; white-space: nowrap; }
 
 /* ── Things that move ── */
@@ -274,7 +277,9 @@
 
 .spot, .block { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) {
-  .spot { transition: transform 0.18s ease-out; }
+  .spot, .news { transition: transform 0.18s ease-out, scale 0.12s; }
+  .news:hover { transform: rotate(1.5deg) translateY(-3px); }
+  .news + .news:hover { transform: rotate(-1.5deg) translateY(-3px); }
   .spot:hover { transform: translateY(-4px); }
   /* the next block goes against this face */
   .block [data-face]:hover { stroke: var(--yolk); stroke-width: 3; }
@@ -321,6 +326,17 @@
 .eyes { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 0.12s ease-out; }
 .paw { animation: paw 0.5s ease-out; transform-origin: 66px 98px; }
 .zzz { animation: float 2.6s ease-in-out infinite; }
+/* Each piece of tail hangs from the one before it and follows a little later. */
+@property --wag { syntax: "<number>"; inherits: true; initial-value: 1; }
+.tail { transition: --wag 0.6s; }
+.tail[data-mood="asleep"] { --wag: 0.3; }
+.tail[data-mood="happy"], .tail[data-mood="swipe"] { --wag: 1.7; }
+.wag { animation: wag 1.7s ease-in-out infinite alternate; --bend: 3deg; }
+.wag .wag { --bend: 8deg; animation-delay: -1.35s; }
+.wag .wag .wag { --bend: 17deg; animation-delay: -1s; }
+.tailShadow { stroke: #222012; opacity: 0.24; }
+:global(.dark) .tailShadow { stroke: #040808; opacity: 0.38; }
+
 .pop { animation: pop 0.3s ease-out; transform-box: fill-box; transform-origin: center; }
 
 .flyer { transition: transform 1.1s cubic-bezier(0.45, 0, 0.25, 1); }
@@ -359,6 +375,10 @@
 @keyframes buzz { from { transform: translateX(-1.6px); } to { transform: translateX(1.6px); } }
 @keyframes tap { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
 @keyframes net { 25% { transform: scaleY(1.22) scaleX(0.9); } 60% { transform: scaleY(0.92); } }
+@keyframes wag {
+  from { transform: rotate(calc(var(--bend) * var(--wag) * -1)); }
+  to { transform: rotate(calc(var(--bend) * var(--wag))); }
+}
 @keyframes jump { 45% { transform: translateY(-34px); } }
 @keyframes steam { 50% { transform: translateY(-4px); opacity: 0.55; } }
 @keyframes arrive { from { opacity: 0; transform: scale(1.03); } }

@@ -328,14 +328,35 @@ export function Monitor() {
   );
 }
 
+/** Three pieces, each jointed to the end of the last, so a wag runs down to the tip. */
+function Tail({ stripes = false }: { stripes?: boolean }) {
+  return (
+    <g transform="translate(212 92)">
+      <g className={styles.wag}>
+        <path d="M0 0 C16 1 25.5 8.5 29.8 18.8" />
+        <g transform="translate(29.8 18.8)">
+          <g className={styles.wag}>
+            <path d="M0 0 C4.2 10.2 3.2 23.2 -1.8 35.2" />
+            <g transform="translate(-1.8 35.2)">
+              <g className={styles.wag}><path d="M0 0 C-6 14 0 26 12 24" /></g>
+            </g>
+            {stripes && <path d="M-2.8 5.2 L12.2 8.2 M-8.8 27.2 L7.2 31.2" stroke="var(--cat-dark)" strokeWidth="6" strokeLinecap="butt" />}
+          </g>
+        </g>
+      </g>
+    </g>
+  );
+}
+
 export function Cat({ mood = "awake" }: { mood?: CatMood }) {
   const shut = mood === "asleep" || mood === "happy";
   return (
     <g>
       {/* tail hangs over the edge of the screen */}
-      <path d="M212 92 C244 94 250 122 240 146 C234 160 240 172 252 170" fill="none" stroke="var(--shadow)" strokeWidth="17" strokeLinecap="round" transform="translate(4 5)" />
-      <path d="M212 92 C244 94 250 122 240 146 C234 160 240 172 252 170" fill="none" stroke="var(--cat)" strokeWidth="17" strokeLinecap="round" />
-      <path d="M239 116 L254 119 M233 138 L249 142" stroke="var(--cat-dark)" strokeWidth="6" />
+      <g className={styles.tail} data-mood={mood} strokeWidth="17" strokeLinecap="round" fill="none">
+        <g transform="translate(4 5)" className={styles.tailShadow}><Tail /></g>
+        <g stroke="var(--cat)"><Tail stripes /></g>
+      </g>
       <Cut d="M52 104 C48 58 92 32 146 34 C204 36 234 66 226 104 Z" fill="var(--cat)" lift={4} />
       <path d="M128 35 C126 46 130 56 136 62 L143 35 Z M158 36 C157 48 162 58 169 63 L174 40 Z M190 47 C188 58 194 68 201 72 L205 56 Z" fill="var(--cat-dark)" />
       {mood === "swipe" ? (

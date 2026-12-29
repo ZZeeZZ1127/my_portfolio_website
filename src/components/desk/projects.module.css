@@ -29,6 +29,7 @@
   top: calc(var(--cat-width) * -0.375);
   right: 5%;
   width: var(--cat-width);
+  overflow: visible;
   pointer-events: none;
 }
 
