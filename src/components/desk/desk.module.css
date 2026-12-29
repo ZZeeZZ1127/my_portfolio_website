@@ -195,11 +195,13 @@
 /* the wall and the desktop run on past the drawing to the edges of the window */
 .wide, .compact { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
 .compact { display: none; }
+/* The drone and the ball fly in front of the tickets, so the drawing lies over the text; clicks between objects pass through. */
+.wide { position: relative; z-index: 1; pointer-events: none; }
+:where(.wide > *) { pointer-events: auto; }
 .defs { position: absolute; }
 
 .intro {
   position: absolute;
-  z-index: 1;
   /* in line with the name in the header, and clear of the window sill */
   left: calc(clamp(16px, 4vw, 64px) - (100vw - 100cqw) / 2);
   right: 59cqw;
@@ -228,13 +230,8 @@
   line-height: 1.3;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 14px;
-  margin-top: 1.8cqw;
-}
+.actions { display: grid; gap: 14px; margin-top: 1.8cqw; }
+.row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
 
 .resume {
   display: inline-flex;
@@ -267,7 +264,8 @@
 }
 /* the button around a ticket: the punched mask would hide its focus ring */
 .news { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; transform: rotate(-1.5deg); }
-.news + .news { transform: rotate(1deg); }
+.row + .row .news { transform: rotate(1deg); }
+.row + .row .news + .news { transform: rotate(-1deg); }
 .news:active { scale: 0.96; }
 .ticket small { font-size: 14px; }
 .ticket strong { font-size: 17px; white-space: nowrap; }
@@ -279,7 +277,7 @@
 @media (hover: hover) {
   .spot, .news { transition: transform 0.18s ease-out, scale 0.12s; }
   .news:hover { transform: rotate(1.5deg) translateY(-3px); }
-  .news + .news:hover { transform: rotate(-1.5deg) translateY(-3px); }
+  .row + .row .news:hover { transform: rotate(-1.5deg) translateY(-3px); }
   .spot:hover { transform: translateY(-4px); }
   /* the next block goes against this face */
   .block [data-face]:hover { stroke: var(--yolk); stroke-width: 3; }
@@ -346,10 +344,14 @@
 .bob { animation: bob 3.4s ease-in-out infinite; }
 .blade { animation: spin 0.16s linear infinite; transform-box: fill-box; transform-origin: center; }
 .flyer[data-state="landed"] .bob, .flyer[data-state="landed"] .blade { animation-play-state: paused; animation-delay: 0s; }
-.hoverShadow, .beam { transition: opacity 0.9s; }
+.hoverShadow, .beam { transition: opacity 0.9s; pointer-events: none; }
 .hoverShadow:not([data-state="hover"]), .beam:not([data-state="hover"]) { opacity: 0; }
 
-.record { transition: none; }
+.record { transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.record[data-pile] { pointer-events: none; }
+/* the spread-out records lie over this note */
+.startHere { transition: opacity 0.2s; }
+.wide:has(.record:not([data-pile])) .startHere { opacity: 0; }
 .disc { transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.6, 1); }
 .record[data-out] .disc { transform: translateY(-30px); }
 .tag { animation: pop 0.25s ease-out; transform-box: fill-box; transform-origin: center; }
@@ -407,11 +409,16 @@
   background: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.17 0 0 0 0 0.1 0 0 0 1.6 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px;
 }
 
-/* keep the button and both tickets above the photo on small laptops */
+/* the second row passes below the window sill */
+@media (min-width: 1024px) {
+  .row + .row { flex-wrap: nowrap; width: max-content; }
+}
+
+/* keep the button and the tickets above the photo on small laptops */
 @container (min-width: 830px) and (max-width: 1240px) {
   .intro { top: 0.2cqw; }
   .intro p { max-width: none; }
-  .actions { gap: 8px 10px; }
+  .actions, .row { gap: 8px 10px; }
   .resume { padding: 0 14px; font-size: 16px; }
   .ticket { padding-inline: 17px; }
   .ticket strong { font-size: 15px; }

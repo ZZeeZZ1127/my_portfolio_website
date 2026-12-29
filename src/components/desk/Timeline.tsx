@@ -2,7 +2,8 @@ import styles from "./pages.module.css";
 
 /** Newest first. `href` points at the longer story further down the page. */
 const STOPS = [
-  { when: "Up next", role: "Incoming SDE Intern", org: "Amazon", where: "Global Payments Tech · Seattle, WA", next: true },
+  { when: "Coming up", role: "Incoming SDE Intern", org: "Amazon", where: "Global Payments Tech · Seattle, WA", next: true },
+  { when: "Winter 2027", role: "Incoming TA, CSE 332", org: "University of Washington", where: "Data Structures and Parallelism · Seattle, WA", next: true },
   { when: "Jun – Aug 2026", role: "Undergraduate Research Fellow", org: "HACR Lab", where: "Montana State University · Bozeman, MT", href: "#bozeman" },
   { when: "Mar – Jun 2026", role: "Software Engineer Intern", org: "SkyDrop", where: "Seattle, WA", href: "#seattle" },
   { when: "Oct 2025 – Jun 2026", role: "AI + Backend Engineer Intern", org: "VerifAI", where: "Seattle, WA", href: "#verifai" },

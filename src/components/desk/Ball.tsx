@@ -39,13 +39,13 @@ export const WIDE_COURT: Court = {
 };
 
 const COMPACT_ROLL: Hop[] = [
-  { to: [560, 940, 0.72], high: 90, ms: 420, sound: land(0.4) },
-  { to: [480, 1040, 0.82], high: 50, ms: 340, sound: land(0.2) },
-  { to: [440, 1066, 0.85], high: 14, ms: 240 },
+  { to: [560, 960, 0.72], high: 90, ms: 420, sound: land(0.4) },
+  { to: [430, 1190, 0.8], high: 60, ms: 400, sound: land(0.2) },
+  { to: [370, 1370, 0.85], high: 24, ms: 320 },
 ];
 
 export const COMPACT_COURT: Court = {
-  home: [440, 1066, 0.85],
+  home: [370, 1370, 0.85],
   hoop: "translate(650 436) rotate(2) scale(0.85)",
   made: [
     { to: [695, 488, 0.42], high: 420, ms: 1100, sound: sound.swish },

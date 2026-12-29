@@ -15,7 +15,12 @@ const JOBS: { role: string; where: string; when: string; what?: string; href?: s
   {
     role: "Incoming SDE Intern",
     where: "Amazon, Global Payments Tech, Seattle, WA",
-    when: "Up next",
+    when: "Coming up",
+  },
+  {
+    role: "Incoming TA, CSE 332: Data Structures and Parallelism",
+    where: "University of Washington, Seattle, WA",
+    when: "Winter 2027",
   },
   {
     role: "Undergraduate Research Fellow, HACR Lab",

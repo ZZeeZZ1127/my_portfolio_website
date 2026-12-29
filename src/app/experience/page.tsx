@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import BigMap from "@/components/desk/BigMap";
 import HiddenFunction from "@/components/desk/HiddenFunction";
@@ -45,6 +46,11 @@ export default function ExperiencePage() {
               We ran it on 281 binaries and more than 233,000 code regions. Checked against the compiler&apos;s own
               debug records, it reached a 0.763 strict combined AUC on the C standard library functions we targeted.
             </p>
+            <h3>Our poster</h3>
+            <a href="/images/inlining-poster.webp" target="_blank" rel="noopener noreferrer" className={styles.poster}>
+              <Image src="/images/inlining-poster.webp" alt="Research poster: Using Graph Neural Networks and SESE Regions to Detect Function Inlining" width={3200} height={2335} sizes="(max-width: 860px) 92vw, 540px" />
+              <span>Open full size</span>
+            </a>
             <h3>Talks about this work</h3>
             <TalkList />
             <h3>Read more on the blog</h3>

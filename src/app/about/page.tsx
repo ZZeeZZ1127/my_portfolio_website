@@ -27,8 +27,19 @@ export default function AboutPage() {
           <h1>About me</h1>
           <p>I study computer science at the University of Washington.</p>
           <p>
-            So far I&apos;ve worked on helping a drone find its landing marker, spotting images made by AI, and finding
-            functions hidden inside compiled programs. I&apos;ve also programmed competition robots.
+            On FRC Team 948, I helped write the code for our 2024 robot&apos;s arm and helped the robot work out where
+            it was on the field. We went on to compete at the FIRST Championship in Houston.
+          </p>
+          <p>
+            Since then I&apos;ve tried different kinds of software. At VerifAI, I built a service that spots images made
+            by AI. At Montana State University, I researched how to find functions hidden inside compiled programs. In
+            winter 2027 I&apos;ll be a TA for CSE 332, UW&apos;s data structures and parallelism course. I&apos;m also an
+            incoming SDE intern at Amazon.
+          </p>
+          <p>
+            Robotics came up again at SkyDrop, where I built a prototype that helps a drone find its landing marker. It
+            had to answer the same question as our competition robot: where am I? I like writing code that has to see the
+            real world and act on it, and I&apos;m looking forward to more opportunities in robotics.
           </p>
           <div className={about.actions}>
             <Link href="/experience" className={styles.button}>Where I&apos;ve been</Link>

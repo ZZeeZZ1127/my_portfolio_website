@@ -41,9 +41,14 @@ export default function DeskHome() {
         <p className={styles.headline}>CS @ University of Washington</p>
         <p>Welcome to my desk! Have a look around.</p>
         <div className={styles.actions}>
-          <Link href="/resume" className={styles.resume}>See my résumé</Link>
-          <Ticket label="Incoming">SDE Intern @ Amazon</Ticket>
-          {talkAhead && <Ticket label="Next talk">BSides Seattle · Mar 2027</Ticket>}
+          <div className={styles.row}>
+            <Link href="/resume" className={styles.resume}>See my résumé</Link>
+            <Ticket label="Incoming">SDE Intern @ Amazon</Ticket>
+          </div>
+          <div className={styles.row}>
+            <Ticket label="Incoming · Winter 2027">CSE 332 TA @ UW</Ticket>
+            {talkAhead && <Ticket label="Next talk">BSides Seattle · Mar 2027</Ticket>}
+          </div>
         </div>
       </div>
       <DeskScene />

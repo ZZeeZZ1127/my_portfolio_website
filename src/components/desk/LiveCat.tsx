@@ -5,7 +5,10 @@ import { prefersStill } from "./motion";
 import { sound } from "./sound";
 
 export type CatMood = "awake" | "asleep" | "happy" | "swipe";
-export type DroneState = "hover" | "visit" | "dodge" | "landed";
+export type DroneState = "hover" | "visit" | "dodge" | "landed" | "roam";
+
+/** How long the drone flies around the page before it lands. */
+export const ROAM_MS = 6500;
 
 const NAP_AFTER = 15_000;
 
@@ -34,6 +37,14 @@ export function useCatAndDrone() {
     };
   }, []);
 
+  // The rotor is heard for as long as the drone is on a trip.
+  useEffect(() => {
+    if (drone === "visit" || drone === "roam") void sound.startRotor();
+    else if (drone === "dodge") sound.revRotor();
+    else sound.stopRotor();
+  }, [drone]);
+  useEffect(() => () => sound.stopRotor(0.2), []);
+
   /** Purr; then the drone gets too curious, dodges a paw, and lands safely on its marker. */
   const pet = useCallback(() => {
     sound.purr();
@@ -45,13 +56,32 @@ export function useCatAndDrone() {
       at(1700, () => { setMood("awake"); busy.current = false; });
       return;
     }
-    at(1500, () => { setMood("awake"); setDrone("visit"); sound.whoosh(); });
+    sound.readyRotor();
+    at(1500, () => { setMood("awake"); setDrone("visit"); });
     at(2750, () => { setMood("swipe"); setDrone("dodge"); });
     at(3250, () => { setMood("awake"); setDrone("landed"); });
     at(9000, () => { setDrone("hover"); busy.current = false; timers.current.length = 0; });
   }, []);
 
-  return { mood, drone, pet };
+  /** The marker sends the drone around the page and back down onto it. */
+  const roam = useCallback(() => {
+    // Not in the middle of another trip; from the marker it can take off again.
+    if (busy.current && drone !== "landed") return;
+    timers.current.forEach(clearTimeout);
+    timers.current.length = 0;
+    busy.current = true;
+    const at = (ms: number, run: () => void) => timers.current.push(setTimeout(run, ms));
+    const still = prefersStill();
+    const landing = still ? 0 : ROAM_MS;
+    if (!still) {
+      sound.readyRotor();
+      setDrone("roam");
+    }
+    at(landing, () => setDrone("landed"));
+    at(landing + 5500, () => { setDrone("hover"); busy.current = false; timers.current.length = 0; });
+  }, [drone]);
+
+  return { mood, drone, pet, roam };
 }
 
 /** Moves the cat's eyes toward the pointer. */

@@ -69,20 +69,35 @@ function noise(seconds: number, sample: (t: number) => number, type: BiquadFilte
 const hiss = () => Math.random() * 2 - 1;
 
 /**
- * A real ball through a real net, cut from "basketball through hoop" by 21100495 (CC0):
- * https://freesound.org/people/21100495/sounds/655323/
+ * Real recordings, both CC0:
+ * swish — cut from "basketball through hoop" by 21100495, https://freesound.org/people/21100495/sounds/655323/
+ * rotor — "Helicopter Rotor Loop" by qubodup, https://freesound.org/people/qubodup/sounds/187681/
  */
-let net: Promise<AudioBuffer | null> | undefined;
+const clips: Partial<Record<"swish" | "rotor", Promise<AudioBuffer | null>>> = {};
 
-function loadNet(ctx: AudioContext) {
-  net ??= fetch("/sounds/swish.m4a")
+function load(ctx: AudioContext, name: keyof typeof clips) {
+  return (clips[name] ??= fetch(`/sounds/${name}.m4a`)
     .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
     .then((data) => ctx.decodeAudioData(data))
     .catch(() => {
-      net = undefined; // the next shot tries again
+      delete clips[name]; // the next click tries again
       return null;
-    });
-  return net;
+    }));
+}
+
+/** The rotor clip repeats every 303286 samples at 48 kHz, with 0.15 s of the same loop spare at each end. */
+const LOOP_FROM = 0.1;
+const LOOP = 303286 / 48000;
+
+let rotor: { source: AudioBufferSourceNode; gain: GainNode } | null = null;
+let trip = 0;
+
+/** Slides a value from wherever it is now. */
+function slide(param: AudioParam, to: number, seconds: number, now: number) {
+  const from = param.value;
+  param.cancelScheduledValues(now);
+  param.setValueAtTime(from, now);
+  param.linearRampToValueAtTime(to, now + seconds);
 }
 
 /** Karplus–Strong: a burst of noise in a short loop sounds like a plucked string. */
@@ -134,13 +149,13 @@ export const sound = {
   /** Fetches the net sound while the ball is still in the air. */
   aim() {
     const ctx = audio();
-    if (ctx) void loadNet(ctx);
+    if (ctx) void load(ctx, "swish");
   },
   async swish() {
     const ctx = audio();
     if (!ctx) return;
     const asked = performance.now();
-    const buffer = await loadNet(ctx);
+    const buffer = await load(ctx, "swish");
     // On a slow connection, silence beats a swish after the ball has landed.
     if (!buffer || performance.now() - asked > 400) return;
     const source = ctx.createBufferSource();
@@ -160,9 +175,50 @@ export const sound = {
   purr() {
     noise(1.5, (t) => hiss() * (0.5 + 0.5 * Math.sin(t * 2 * Math.PI * 24)) * Math.sin((Math.PI * t) / 1.5) * 1.6, "lowpass", 190);
   },
-  whoosh() {
-    tone(190, 420, 0.35, 0.07, "sawtooth");
-    tone(420, 160, 0.9, 0.05, "sawtooth", 0.35);
+  /** Fetches the rotor during the click, before the drone sets off. */
+  readyRotor() {
+    const ctx = audio();
+    if (ctx) void load(ctx, "rotor");
+  },
+  /** Spins up and keeps turning until `stopRotor`. */
+  async startRotor() {
+    const ctx = audio();
+    if (!ctx) return;
+    const mine = ++trip;
+    const buffer = await load(ctx, "rotor");
+    if (!buffer || mine !== trip) return;
+    rotor?.source.stop();
+    const now = ctx.currentTime;
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    source.loop = true;
+    source.loopStart = LOOP_FROM;
+    source.loopEnd = LOOP_FROM + LOOP;
+    source.playbackRate.setValueAtTime(0.5, now);
+    source.playbackRate.linearRampToValueAtTime(1, now + 1.2);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(1, now + 1);
+    source.connect(gain).connect(output);
+    source.start(now, LOOP_FROM);
+    rotor = { source, gain };
+  },
+  /** Revs hard for a moment, to get away from the cat. */
+  revRotor() {
+    if (!rotor || !context) return;
+    const now = context.currentTime;
+    slide(rotor.source.playbackRate, 1.4, 0.12, now);
+    rotor.source.playbackRate.linearRampToValueAtTime(1, now + 0.5);
+  },
+  /** Winds down as the drone lands. */
+  stopRotor(seconds = 1.7) {
+    trip++;
+    if (!rotor || !context) return;
+    const now = context.currentTime;
+    slide(rotor.source.playbackRate, 0.45, seconds, now);
+    slide(rotor.gain.gain, 0, seconds, now);
+    rotor.source.stop(now + seconds);
+    rotor = null;
   },
   needle() {
     noise(1.1, (t) => (Math.random() < 0.0009 ? hiss() * 1.6 : hiss() * 0.012) * (1.1 - t), "highpass", 900);

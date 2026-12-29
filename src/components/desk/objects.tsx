@@ -477,7 +477,7 @@ export function Lamp() {
 }
 
 export function LampLight({ d }: { d: string }) {
-  return <path d={d} fill="url(#desk-beam)" style={{ opacity: "var(--lit)" }} />;
+  return <path d={d} fill="url(#desk-beam)" style={{ opacity: "var(--lit)", pointerEvents: "none" }} />;
 }
 
 export function Radio({ on = true }: { on?: boolean }) {
