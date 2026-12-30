@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./projects.module.css";
 
 const FILES: Record<string, { text: string; href?: string }> = {
+  "food-guide.md": { text: "86 places to eat around UW and Bellevue, kept up to date by an agent named Dudu.", href: "https://uw-ave-food-guide.vercel.app" },
   "edupath.md": { text: "A planning assistant for students without a college counselor.", href: "https://github.com/ZZeeZZ1127/edupath" },
   "yield-signal.md": { text: "Ask about crop yields in plain English.", href: "https://github.com/ZZeeZZ1127/yield_prediction" },
   "formcheck.md": { text: "A badminton coach that works from video." },

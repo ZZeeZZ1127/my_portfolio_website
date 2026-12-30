@@ -1,11 +1,101 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Cat, Cut, Phone } from "./objects";
 import Terminal from "./Terminal";
 import pages from "./pages.module.css";
 import styles from "./projects.module.css";
+
+/** One shop on the street: a wall, a striped awning and a lit window with something to eat in it. */
+function Shop({ x, w, h, wall, stripe, children }: { x: number; w: number; h: number; wall: string; stripe: string; children: ReactNode }) {
+  const n = 6;
+  const step = (w + 12) / n;
+  return (
+    <g transform={`translate(${x} ${138 - h})`}>
+      <Cut d={`M0 1 L${w} 0 V${h} H0 Z`} fill={wall} lift={3} />
+      <path d={`M10 40 H${w - 10} V${h - 12} H10 Z`} fill="var(--window-light)" stroke="var(--ink)" strokeWidth="3" />
+      <g transform={`translate(${w / 2} ${h - 13})`}>{children}</g>
+      <path d={`M-4 36 H${w + 8} V41 H-4 Z`} fill="var(--shadow)" />
+      {Array.from({ length: n }, (_, i) => {
+        const left = -6 + i * step;
+        const top = (i * w) / n;
+        return (
+          <path
+            key={i}
+            d={`M${top} 12 H${top + w / n} L${left + step} 32 A${step / 2} 6 0 0 1 ${left} 32 Z`}
+            fill={i % 2 ? "var(--white)" : stripe}
+          />
+        );
+      })}
+    </g>
+  );
+}
+
+function Paw({ x, y, turn }: { x: number; y: number; turn: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${turn})`} fill="var(--yolk)">
+      <ellipse cx="0" cy="2" rx="5" ry="4" />
+      <circle cx="-5.5" cy="-3" r="2" />
+      <circle cx="-2" cy="-5.5" r="2" />
+      <circle cx="2" cy="-5.5" r="2" />
+      <circle cx="5.5" cy="-3" r="2" />
+    </g>
+  );
+}
+
+/** The Ave as a row of paper shops. The paw prints are Dudu's, going door to door. */
+function StreetArt() {
+  return (
+    <svg viewBox="0 0 520 170" aria-hidden="true">
+      <path d="M0 0 H520 V170 H0 Z" fill="var(--sky)" />
+      <path d="M196 138 L316 20 L332 10 L346 9 L362 22 L476 138 Z" fill="var(--mountain)" />
+      <path d="M282 53 L316 20 L332 10 L346 9 L362 22 L392 53 L376 47 L364 58 L346 42 L330 56 L314 45 L300 57 Z" fill="var(--snow)" />
+      <path d="M0 98 C90 74 160 104 260 92 C360 80 440 100 520 78 V140 H0 Z" fill="var(--hill)" />
+
+      <Shop x={22} w={92} h={92} wall="var(--rain-deep)" stripe="var(--rain-blue)">
+        {/* bubble tea */}
+        <path d="M6 -38 L11 -52" stroke="var(--moss)" strokeWidth="4" strokeLinecap="round" />
+        <path d="M-14 -34 H14 L10 0 H-10 Z" fill="var(--cat-light)" stroke="var(--cat-dark)" strokeWidth="1.5" />
+        <path d="M-17 -38 H17 V-33 H-17 Z" fill="var(--white)" stroke="var(--cat-dark)" strokeWidth="1.5" />
+        {[[-6, -5], [0, -4], [6, -5], [-3, -10], [4, -11]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.7" fill="var(--ink)" />)}
+      </Shop>
+
+      <Shop x={134} w={136} h={108} wall="var(--orange)" stripe="var(--yolk)">
+        {/* noodles */}
+        <path d="M-14 -40 C-20 -46 -8 -50 -14 -57 M4 -40 C-2 -46 10 -50 4 -57" stroke="var(--white)" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+        <path d="M14 -28 L46 -52 M20 -26 L51 -45" stroke="var(--log-deep)" strokeWidth="3.5" strokeLinecap="round" />
+        <ellipse cx="0" cy="-27" rx="34" ry="8" fill="var(--yolk)" />
+        <path d="M-26 -28 C-18 -34 -12 -22 -4 -29 C4 -35 10 -23 20 -30" stroke="var(--cream)" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M-37 -27 H37 C35 -9 22 -1 13 0 H-13 C-22 -1 -35 -9 -37 -27 Z" fill="var(--rain-deep)" />
+        <path d="M-33 -18 H33" stroke="var(--white)" strokeWidth="3" />
+      </Shop>
+
+      <Shop x={290} w={92} h={88} wall="var(--moss)" stripe="var(--moss-light)">
+        {/* a slice of cake */}
+        <path d="M-24 -20 L22 -30 V-1 H-24 Z" fill="var(--cat-light)" />
+        <path d="M-24 -12 H22" stroke="var(--orange)" strokeWidth="4" />
+        <path d="M-25 -19 L22 -32 V-24 L-25 -16 Z" fill="var(--white)" stroke="var(--edge-dark)" />
+        <circle cx="8" cy="-33" r="5" fill="var(--orange)" />
+      </Shop>
+
+      <Shop x={402} w={96} h={100} wall="var(--log)" stripe="var(--orange)">
+        {/* skewers */}
+        {[-20, 0, 20].map((x) => (
+          <g key={x} transform={`translate(${x} 0) rotate(${x * 0.3})`}>
+            <path d="M0 -2 V-46" stroke="var(--log-deep)" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M-6 -42 H6 V-33 H-6 Z M-6 -20 H6 V-11 H-6 Z" fill="var(--cat-dark)" />
+            <path d="M-6 -31 H6 V-22 H-6 Z" fill="var(--moss)" />
+          </g>
+        ))}
+      </Shop>
+
+      <path d="M0 138 H520 V148 H0 Z" fill="var(--stone)" />
+      <path d="M0 148 H520 V170 H0 Z" fill="var(--ink-soft)" />
+      {[24, 58, 92, 126, 160, 194, 228, 262].map((x, i) => <Paw key={x} x={x} y={i % 2 ? 163 : 156} turn={82} />)}
+    </svg>
+  );
+}
 
 function PathArt() {
   return (
@@ -101,6 +191,29 @@ export default function ProjectScreen() {
           <h1 id="projects-title">Projects</h1>
           <div className={styles.windows}>
             <div className={styles.column}>
+              <article className={styles.window}>
+                <div className={styles.bar} style={{ background: "var(--orange)" }} />
+                <StreetArt />
+                <div className={styles.body}>
+                  <h2>UW Ave Food Guide</h2>
+                  <p className={styles.meta}>Personal project, then my CSE 490 final · Jul – Dec 2026</p>
+                  <p>
+                    A guide to 86 places to eat around UW and Bellevue. Pick a mood, like a rainy day or a late night before
+                    a deadline, or let it choose for you.
+                  </p>
+                  <p>
+                    Restaurant details go out of date, so I built Dudu, an agent that keeps them current. It checks opening
+                    hours against Google and searches the web for news and new dishes. A second agent re-opens the sources
+                    it found, and no change goes live until I approve it.
+                  </p>
+                  <p className={styles.meta}>JavaScript, Python, FastAPI, MCP, Google Places · Site in Chinese</p>
+                  <div className={styles.links}>
+                    <a className={pages.button} href="https://uw-ave-food-guide.vercel.app">Open the food guide</a>
+                    <a href="https://github.com/ZZeeZZ1127/uw_ave_food_guide">View food guide code</a>
+                  </div>
+                </div>
+              </article>
+
               <article className={`${styles.window} ${styles.edupath}`}>
                 <div className={styles.bar} style={{ background: "var(--sheet-blue)" }} />
                 <PathArt />
@@ -117,19 +230,6 @@ export default function ProjectScreen() {
                   </p>
                   <p className={styles.meta}>React, TypeScript, AWS Lambda, DynamoDB, Claude on Amazon Bedrock</p>
                   <a className={pages.button} href="https://github.com/ZZeeZZ1127/edupath">View EduPath code</a>
-                </div>
-              </article>
-
-              <article className={`${styles.window} ${styles.verifai}`}>
-                <div className={styles.bar} style={{ background: "var(--orange)" }} />
-                <div className={`${styles.body} ${styles.withPhone}`}>
-                  <svg viewBox="-6 -4 160 256" aria-hidden="true"><Phone /></svg>
-                  <div>
-                    <h2>VerifAI</h2>
-                    <p className={styles.meta}>Internship · Oct 2025 – Jun 2026</p>
-                    <p>An Android app that checks whether an image was made by AI. I built the service behind it.</p>
-                    <Link className={pages.button} href="/experience#seattle">Read about VerifAI</Link>
-                  </div>
                 </div>
               </article>
 
@@ -175,6 +275,19 @@ export default function ProjectScreen() {
                     formats that connect each stage. I also contributed to the pose analysis and the coaching search.
                   </p>
                   <p className={styles.meta}>FastAPI, MediaPipe, RAG, PostgreSQL, Redis, Docker</p>
+                </div>
+              </article>
+
+              <article className={`${styles.window} ${styles.verifai}`}>
+                <div className={styles.bar} style={{ background: "var(--orange)" }} />
+                <div className={`${styles.body} ${styles.withPhone}`}>
+                  <svg viewBox="-6 -4 160 256" aria-hidden="true"><Phone /></svg>
+                  <div>
+                    <h2>VerifAI</h2>
+                    <p className={styles.meta}>Internship · Oct 2025 – Jun 2026</p>
+                    <p>An Android app that checks whether an image was made by AI. I built the service behind it.</p>
+                    <Link className={pages.button} href="/experience#seattle">Read about VerifAI</Link>
+                  </div>
                 </div>
               </article>
             </div>

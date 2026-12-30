@@ -5,7 +5,7 @@ import styles from "@/components/desk/projects.module.css";
 
 export const metadata: Metadata = {
   title: "Projects — Zeen Zheng",
-  description: "EduPath, a planning assistant for students; Yield Signal, a crop data chat app; FormCheck, a badminton coach that works from video; and VerifAI, which spots AI-made images.",
+  description: "UW Ave Food Guide, kept up to date by an agent; EduPath, a planning assistant for students; Yield Signal, a crop data chat app; FormCheck, a badminton coach that works from video; and VerifAI, which spots AI-made images.",
 };
 
 export default function ProjectsPage() {

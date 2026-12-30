@@ -82,8 +82,11 @@
 .body p { margin: 12px 0 0; font-size: 17px; line-height: 1.5; }
 .body .meta { font-size: 16px; opacity: 0.86; }
 .body a { margin-top: 20px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 20px; }
+.body .links a { margin-top: 0; }
+.links a:not(:first-child) { padding: 12px 0; color: inherit; font-size: 17px; line-height: 24px; text-decoration: underline; text-underline-offset: 4px; }
 
-.withPhone { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 24px; align-items: center; }
+.withPhone { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 18px; align-items: center; }
 .withPhone svg { width: 100%; }
 
 .corner { flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; }
